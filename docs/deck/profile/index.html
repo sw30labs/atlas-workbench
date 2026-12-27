@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Workbench — repository profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5c6578;--accent:#eb6c36;--accent-ink:#b84312;--link:#2e5aa8;--rule:rgba(45,49,66,.10)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;background:var(--paper)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:6px 10px;z-index:2}
+.skip:focus{left:8px}
+.banner{background:var(--ink);color:var(--paper);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 28px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.page{max-width:1096px;margin:0 auto;padding:36px 28px 80px;width:100%}
+.titleblock{padding:28px 0 22px;border-bottom:1px solid var(--rule)}
+.eyebrow,.fig-eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;margin:4px 0 14px}
+h3{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:14px;margin:22px 0 8px}
+p{margin:0 0 10px;color:var(--ink)}
+.subtitle{color:var(--muted);font-size:14px;max-width:680px;overflow-wrap:anywhere}
+.toc{margin:22px 0 0;padding:14px 0 0}
+.toc ol{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}
+.toc li{margin:0 0 4px;break-inside:avoid}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.control-page{margin:30px 0 6px;padding:22px 24px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.control-page h2{margin:0 0 8px;font-size:15px}
+.control{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.control th{text-align:left;font-weight:500;color:var(--soft);font-size:11px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px 6px 0;vertical-align:top;width:190px}
+.control td{padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.control tr:last-child td{border-bottom:0}
+.view{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule)}
+.view-head{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.view-letter{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;color:var(--soft);min-width:24px}
+.view-head .fig-eyebrow{margin-bottom:4px}
+.view-head h2{margin:2px 0 0}
+.auth .view-head{margin-bottom:14px}
+.summary{}
+figure{margin:0 0 44px;padding:0}
+.auth figure,.appendix figure{margin-top:26px}
+.view > figure:last-child{margin-bottom:0}
+figcaption{margin-top:12px;max-width:720px}
+figcaption p{color:var(--muted);font-size:13px;margin-bottom:6px}
+.fig-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+svg.fig{width:100%;min-width:1040px;height:auto;display:block;background:var(--paper);margin-top:14px}
+.fig-hint{display:none;margin:8px 0 0;color:var(--soft);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.lg-item{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+text{font-family:Geist,system-ui,sans-serif}
+text.eyebrow{font-family:"Geist Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.12em}
+text.name{font-size:12px;font-weight:600}
+text.sub{font-size:9px}
+text.key,text.mode{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px}
+text.label{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+table.grid-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+table.grid-table caption{caption-side:top;text-align:left;font-weight:600;font-size:13px;margin:0 0 8px;color:var(--ink)}
+table.grid-table th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);padding:6px 12px 6px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+ul{margin:6px 0 14px;padding-left:18px}
+li{margin-bottom:5px}
+.ph{background:rgba(235,108,54,.12);color:var(--accent-ink);border-bottom:1px dashed var(--accent);padding:0 2px;border-radius:2px}
+.aside{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:15px;color:var(--muted);margin:40px 0;padding:0 0 0 18px;border-left:2px solid var(--accent)}
+.appendix{margin-top:0;padding-top:0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+footer a{color:var(--link)}
+@media screen and (max-width:720px){
+html,body{overflow-x:hidden}
+.banner{padding:8px 16px;font-size:10px;letter-spacing:.08em;gap:6px}
+.page,main,section,figure,.view{padding-left:0;max-width:100%;min-width:0}
+.page{padding:20px 16px 56px}
+.titleblock{padding:20px 0 16px}
+.toc ol{columns:1}
+.control-page{padding:16px}
+.control,.control tbody,.control tr,.control th,.control td{display:block;width:100%}
+.control th{padding:8px 0 0;letter-spacing:.06em}
+.control td{padding:2px 0 8px}
+.view{margin-top:36px}
+.fig-scroll,.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.fig-hint{display:block}
+table.grid-table{min-width:0;width:100%;margin-top:8px}
+table.grid-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+table.grid-table,table.grid-table tbody,table.grid-table tr,table.grid-table td{display:block;width:100%}
+table.grid-table tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:2px 0 8px;border-bottom:0;overflow-wrap:anywhere}
+table.grid-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 2px}
+table.grid-table tr:last-child{border-bottom:0}
+figcaption,figcaption p{max-width:100%}
+}
+@media print{
+.skip,.toc,.fig-hint{display:none}
+.banner,.control-page,svg.fig,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner{letter-spacing:.06em;font-size:10px;gap:12px;padding:6px 0}
+.page{max-width:none;padding:0}
+.titleblock{padding:12px 0 10px}
+.control-page{break-after:page;margin:14px 0 0;padding:12px 14px}
+.control th,.control td{padding:3px 0}
+.control-page h3{margin:10px 0 4px}
+.control-page ul{margin:4px 0 0}
+.view{break-before:page}
+.view:first-of-type{break-before:auto}
+h2,h3{break-after:avoid}
+figure,table,.table-wrap{break-inside:avoid}
+.fig-scroll{overflow:visible}
+svg.fig{min-width:0;width:100%;max-width:100%}
+}
+@page{size:A4;margin:12mm}
+
+</style>
+</head>
+<body><a class="skip" href="#sec-A">Skip to summary</a>
+<div class="banner"><span>Public — open-source repository · v0.1 · Draft</span><span>Atlas Workbench — repository profile</span>
+</div>
+<main class="page">
+<header class="titleblock">
+<div class="eyebrow">Atlas Workbench — repository profile
+</div>
+<h1>How Atlas Workbench works
+</h1>
+<p class="subtitle">Workflow, tech stack, authentication, data flows, records, and the LangGraph + SHACL ontology framework.
+</p>
+<nav class="toc" aria-label="Contents">
+<div class="eyebrow">Contents
+</div>
+<ol><li><a href="#sec-A">A · At a glance</a></li><li><a href="#sec-B">B · Workflow</a></li><li><a href="#sec-C">C · Tech stack</a></li><li><a href="#sec-D">D · Authentication</a></li><li><a href="#sec-E">E · Data flow (DFD level 0)</a></li><li><a href="#sec-F">F · Records (ERD level 0)</a></li><li><a href="#sec-G">G · Framework</a></li>
+</ol>
+</nav>
+</header>
+<section class="control-page" id="document-control">
+<h2>Document control
+</h2>
+<div class="table-wrap">
+<table class="control">
+<tbody>
+<tr><th scope="row">Document title</th><td>Atlas Workbench — repository profile</td>
+</tr>
+<tr><th scope="row">Document ID</th><td>RP-ATLAS-WORKBENCH-20261227</td>
+</tr>
+<tr><th scope="row">Version and status</th><td>0.1 · Draft</td>
+</tr>
+<tr><th scope="row">Classification</th><td>Public — open-source repository</td>
+</tr>
+<tr><th scope="row">Prepared by</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Owner</th><td><span class="ph">[Add repository owner]</span></td>
+</tr>
+<tr><th scope="row">Reviewers</th><td><span class="ph">[Add reviewers]</span></td>
+</tr>
+<tr><th scope="row">Approver</th><td><span class="ph">[Add approver]</span></td>
+</tr>
+<tr><th scope="row">Distribution</th><td>Public repository readers</td>
+</tr>
+<tr><th scope="row">Source repository</th><td>sw30labs/atlas-workbench (GitHub)</td>
+</tr>
+<tr><th scope="row">Ref</th><td>main</td>
+</tr>
+<tr><th scope="row">Commit</th><td>5b46f0fbe650671b2a2b57af5074ad52053c5743</td>
+</tr>
+<tr><th scope="row">Snapshot date</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated on</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated with</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Next review</th><td>When the CLI, ontology guard, or release gate changes materially</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>History
+</h3>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Author</th><th scope="col">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Version">0.1</td><td data-label="Date">2026-12-27</td><td data-label="Author">profile-repo skill 1.1.0</td><td data-label="Change">Initial repository profile from main snapshot 5b46f0f.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Built from repository contents only.</strong> Status reflects the 2026-12-27 snapshot.</li><li>Outputs are hypothetical operational-risk research artifacts, not financial or regulatory advice.</li>
+</ul>
+</section>
+<section class="view summary" id="sec-A">
+<div class="view-head"><span class="view-letter" aria-hidden="true">A</span>
+<div>
+<div class="fig-eyebrow">A · At a glance
+</div>
+<h2>A one-command operational-risk scenario workbench with deterministic offline analysis and SHACL ontology guards
+</h2>
+</div>
+</div>
+<p>Atlas Workbench (v0.2.0) is a usability-focused Python workbench for evidence-grounded banking operational-risk scenarios. One command (./start.sh or atlas up) creates a local data directory, loads a fictional demo corpus, and launches a local web dashboard.
+</p>
+<p>Core analysis runs deterministically and offline by default using LangGraph, Pydantic contracts, and an RDF/OWL/SHACL ontology guard (rdflib, pyshacl, owlrl), with optional local model support and structured document exports (PDF, DOCX, XLSX, PPTX). GitHub Actions CI runs ruff, pytest, offline verification, scout validation, and a public release gate across Python 3.12 and 3.13.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Repository evidence (2026-12-27)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Primary purpose</td><td data-label="Repository evidence (2026-12-27)">Evidence-grounded operational-risk scenario analysis, radar signposts, and exports</td>
+</tr>
+<tr><td data-label="Dimension">Runtime status</td><td data-label="Repository evidence (2026-12-27)">Running locally (atlas CLI + local web UI; CI verified on Python 3.12 &amp; 3.13)</td>
+</tr>
+<tr><td data-label="Dimension">Version &amp; license</td><td data-label="Repository evidence (2026-12-27)">v0.2.0, Apache-2.0 (pyproject.toml, LICENSE)</td>
+</tr>
+<tr><td data-label="Dimension">CI &amp; quality gates</td><td data-label="Repository evidence (2026-12-27)">quality.yml (ruff, pytest, verify_all.py, scout_sources.py, public_release_gate.py)</td>
+</tr>
+<tr><td data-label="Dimension">Published Pages</td><td data-label="Repository evidence (2026-12-27)">deck-pages.yml deploys docs/deck to GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Offline-first determinism.</strong> atlas run analyses the approved corpus offline by default.</li><li><strong>Ontology guardrails.</strong> SHACL shapes and OWL reasoning validate exported and stored risk records.</li><li><strong>Strict provenance boundary.</strong> Includes a public_release_gate.py check in CI to guard public releases.</li>
+</ul>
+</section>
+<section class="view" id="sec-B">
+<figure id="atlas-workbench-fig-workflow">
+<div class="view-head"><span class="view-letter" aria-hidden="true">B</span>
+<div>
+<div class="fig-eyebrow">B · Workflow
+</div>
+<h2>From corpus import through LangGraph analysis and SHACL guard to dashboard and reports
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 416" role="img" aria-labelledby="atlas-workbench-fig-workflow-t" xmlns="http://www.w3.org/2000/svg">
+<title id="atlas-workbench-fig-workflow-t">Atlas Workbench scenario analysis workflow</title>
+
+<desc>Four-step workflow from corpus import through analysis, SHACL validation, and report export.</desc>
+
+<defs>
+<marker id="atlas-workbench-fig-workflow-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="atlas-workbench-fig-workflow-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M208,120 L364,120 Q372,120 372,112 L372,104" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="corpus->ingest"/>
+<path d="M472,64 L568,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="ingest->analyse"/>
+<path d="M652,104 L652,168" fill="none" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3" marker-start="url(#atlas-workbench-fig-workflow-arrowstart-link)" marker-end="url(#atlas-workbench-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="analyse->llm"/>
+<path d="M736,64 L832,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="analyse->guard"/>
+<path d="M916,104 L916,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="guard->store"/>
+<path d="M916,248 L916,312" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="store->output"/>
+<path d="M832,352 L208,352" fill="none" stroke="#eb6c36" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-workflow-arrow-accent)" stroke-linejoin="round" stroke-linecap="round" data-edge="output->analyst"/>
+<rect x="40" y="24" width="168" height="224" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="122" class="eyebrow" fill="#5c6578">INPUT CORPUS</text>
+
+<text x="50" y="133" class="name" fill="#2d3142">CSV / JSON / Docs</text>
+
+<text x="50" y="147" class="sub" fill="#4f5d75">Fictional demo or</text>
+
+<text x="50" y="158.5" class="sub" fill="#4f5d75">imported risk corpus</text>
+
+<rect x="304" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="314" y="50" class="eyebrow" fill="#5c6578">1 · INGEST</text>
+
+<text x="314" y="61" class="name" fill="#2d3142">Load &amp; review</text>
+
+<text x="314" y="75" class="sub" fill="#4f5d75">atlas demo / import</text>
+
+<text x="314" y="86.5" class="sub" fill="#4f5d75">Review queue gating</text>
+
+<rect x="568" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="578" y="50" class="eyebrow" fill="#5c6578">2 · ANALYSE</text>
+
+<text x="578" y="61" class="name" fill="#2d3142">Scenario engine</text>
+
+<text x="578" y="75" class="sub" fill="#4f5d75">LangGraph pipeline</text>
+
+<text x="578" y="86.5" class="sub" fill="#4f5d75">Offline deterministic</text>
+
+<rect x="832" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="842" y="50" class="eyebrow" fill="#5c6578">3 · VALIDATE</text>
+
+<text x="842" y="61" class="name" fill="#2d3142">Ontology guard</text>
+
+<text x="842" y="75" class="sub" fill="#4f5d75">rdflib + pyshacl</text>
+
+<text x="842" y="86.5" class="sub" fill="#4f5d75">OWL/SHACL checks</text>
+
+<rect x="568" y="168" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.20" stroke-dasharray="4 3"/>
+<text x="578" y="194" class="eyebrow" fill="#5c6578">OPTIONAL MODEL</text>
+
+<text x="578" y="205" class="name" fill="#2d3142">Local LLM</text>
+
+<text x="578" y="219" class="sub" fill="#4f5d75">Optional assist</text>
+
+<text x="578" y="230.5" class="sub" fill="#4f5d75">Not required offline</text>
+
+<rect x="832" y="168" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="842" y="194" class="eyebrow" fill="#5c6578">LOCAL DATA DIR</text>
+
+<text x="842" y="205" class="name" fill="#2d3142">Runtime stores</text>
+
+<text x="842" y="219" class="sub" fill="#4f5d75">Approved corpus</text>
+
+<text x="842" y="230.5" class="sub" fill="#4f5d75">Registers &amp; history</text>
+
+<rect x="40" y="312" width="168" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="50" y="338" class="eyebrow" fill="#5c6578">DECISION MAKER</text>
+
+<text x="50" y="349" class="name" fill="#2d3142">Risk analyst</text>
+
+<text x="50" y="363" class="sub" fill="#4f5d75">Approves corpus</text>
+
+<text x="50" y="374.5" class="sub" fill="#4f5d75">Reviews briefs</text>
+
+<rect x="832" y="312" width="168" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="842" y="338" class="eyebrow" fill="#5c6578">4 · DELIVER</text>
+
+<text x="842" y="349" class="name" fill="#2d3142">UI &amp; exports</text>
+
+<text x="842" y="363" class="sub" fill="#4f5d75">atlas serve dashboard</text>
+
+<text x="842" y="374.5" class="sub" fill="#4f5d75">PDF/DOCX/XLSX/PPTX</text>
+
+<rect x="264" y="124" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="288.04" y="134" class="label" fill="#2e5aa8" text-anchor="middle">RECORDS</text>
+
+<rect x="492" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="518.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">APPROVED</text>
+
+<rect x="656" y="128" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="682.76" y="138" class="label" fill="#2e5aa8" text-anchor="middle">OPTIONAL</text>
+
+<rect x="756" y="48" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="785.48" y="58" class="label" fill="#4f5d75" text-anchor="middle">SCENARIOS</text>
+
+<rect x="920" y="128" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="949.48" y="138" class="label" fill="#4f5d75" text-anchor="middle">VALIDATED</text>
+
+<rect x="920" y="272" width="31.76" height="14" fill="#f5f5f5"/>
+<text x="935.88" y="282" class="label" fill="#4f5d75" text-anchor="middle">READ</text>
+
+<rect x="500" y="336" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="521.32" y="346" class="label" fill="#eb6c36" text-anchor="middle">BRIEFS</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:#ffffff;border:1px solid #2d3142"></span>Step</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.02);border:1px dashed rgba(45,49,66,0.20)"></span>Optional or not live</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="3 2"/></svg>
+Not live yet</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#eb6c36" stroke-width="1.25"/></svg>
+Key flow</span>
+</div>
+<figcaption>
+<p>The analyst drives ingestion, approval, offline scenario analysis, SHACL validation, and report generation via the six core atlas CLI commands.
+</p>
+<p>Optional local LLM assistance is dashed because deterministic offline mode is the default.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-C">
+<figure id="atlas-workbench-fig-stack">
+<div class="view-head"><span class="view-letter" aria-hidden="true">C</span>
+<div>
+<div class="fig-eyebrow">C · Tech stack
+</div>
+<h2>Python 3.12–3.13, LangGraph, Pydantic, RDF/SHACL ontology stack, and Office/PDF exporters
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 444" role="img" aria-labelledby="atlas-workbench-fig-stack-t" xmlns="http://www.w3.org/2000/svg">
+<title id="atlas-workbench-fig-stack-t">Atlas Workbench technology stack</title>
+
+<desc>Layered stack from dashboard and CLI through LangGraph and SHACL ontology to document exporters.</desc>
+
+<rect x="24" y="20" width="992" height="92" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="40" y="46" class="name" fill="#2d3142">CLI &amp; dashboard</text>
+
+<text x="40" y="62" class="sub" fill="#4f5d75">Operator interface and Pages deck</text>
+
+<rect x="40" y="72" width="168" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="86" class="key" fill="#2d3142">atlas CLI 
+<tspan fill="#5c6578">0.2.0</tspan></text>
+
+<text x="48" y="97" class="sub" fill="#4f5d75">Six core commands + research CLI</text>
+
+<rect x="218" y="72" width="169" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="226" y="86" class="key" fill="#2d3142">Web dashboard 
+<tspan fill="#5c6578">HTML/JS</tspan></text>
+
+<text x="226" y="97" class="sub" fill="#4f5d75">Local interactive workbench</text>
+
+<rect x="398" y="72" width="173" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="406" y="86" class="key" fill="#2d3142">docs/deck 
+<tspan fill="#5c6578">Pages</tspan></text>
+
+<text x="406" y="97" class="sub" fill="#4f5d75">Published deck via GitHub Actions</text>
+
+<rect x="24" y="124" width="992" height="92" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="40" y="150" class="name" fill="#2d3142">Workflow &amp; schemas</text>
+
+<text x="40" y="166" class="sub" fill="#4f5d75">Workflow graph, retries, contracts</text>
+
+<rect x="40" y="176" width="148" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="190" class="key" fill="#2d3142">langgraph 
+<tspan fill="#5c6578">==1.2.16</tspan></text>
+
+<text x="48" y="201" class="sub" fill="#4f5d75">Scenario workflow engine</text>
+
+<rect x="198" y="176" width="154" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="206" y="190" class="key" fill="#2d3142">pydantic 
+<tspan fill="#5c6578">==2.14.1</tspan></text>
+
+<text x="206" y="201" class="sub" fill="#4f5d75">Data validation at boundaries</text>
+
+<rect x="362" y="176" width="133" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="370" y="190" class="key" fill="#2d3142">tenacity 
+<tspan fill="#5c6578">==9.2.1</tspan></text>
+
+<text x="370" y="201" class="sub" fill="#4f5d75">Retry policies</text>
+
+<rect x="505" y="176" width="119" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="513" y="190" class="key" fill="#2d3142">httpx 
+<tspan fill="#5c6578">==0.28.1</tspan></text>
+
+<text x="513" y="201" class="sub" fill="#4f5d75">HTTP client</text>
+
+<rect x="24" y="228" width="992" height="92" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="40" y="254" class="name" fill="#2d3142">Ontology &amp; guardrails</text>
+
+<text x="40" y="270" class="sub" fill="#4f5d75">Semantic validation and reasoning</text>
+
+<rect x="40" y="280" width="131" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="294" class="key" fill="#2d3142">rdflib 
+<tspan fill="#5c6578">==7.6.0</tspan></text>
+
+<text x="48" y="305" class="sub" fill="#4f5d75">RDF graph representation</text>
+
+<rect x="181" y="280" width="136" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="189" y="294" class="key" fill="#2d3142">pyshacl 
+<tspan fill="#5c6578">==0.40.1</tspan></text>
+
+<text x="189" y="305" class="sub" fill="#4f5d75">SHACL constraint checking</text>
+
+<rect x="326" y="280" width="112" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="334" y="294" class="key" fill="#2d3142">owlrl 
+<tspan fill="#5c6578">==7.6.2</tspan></text>
+
+<text x="334" y="305" class="sub" fill="#4f5d75">OWL 2 RL reasoning</text>
+
+<rect x="24" y="332" width="992" height="92" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.20" stroke-dasharray="4 3"/>
+<text x="40" y="358" class="name" fill="#2d3142">Document exporters</text>
+
+<text x="40" y="374" class="sub" fill="#4f5d75">Structured brief and report generation</text>
+
+<rect x="40" y="384" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="398" class="key" fill="#2d3142">reportlab 
+<tspan fill="#5c6578">==5.0.1</tspan></text>
+
+<text x="48" y="409" class="sub" fill="#4f5d75">PDF reports</text>
+
+<rect x="190" y="384" width="155" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="198" y="398" class="key" fill="#2d3142">python-docx 
+<tspan fill="#5c6578">==1.2.0</tspan></text>
+
+<text x="198" y="409" class="sub" fill="#4f5d75">Word briefs</text>
+
+<rect x="355" y="384" width="133" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="363" y="398" class="key" fill="#2d3142">openpyxl 
+<tspan fill="#5c6578">==3.1.5</tspan></text>
+
+<text x="363" y="409" class="sub" fill="#4f5d75">Excel workbooks</text>
+
+<rect x="498" y="384" width="155" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="506" y="398" class="key" fill="#2d3142">python-pptx 
+<tspan fill="#5c6578">==1.0.2</tspan></text>
+
+<text x="506" y="409" class="sub" fill="#4f5d75">Slide decks</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<figcaption>
+<p>Pinned dependency versions come directly from pyproject.toml as of 2026-12-27.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view auth" id="sec-D">
+<div class="view-head"><span class="view-letter" aria-hidden="true">D</span>
+<div>
+<div class="fig-eyebrow">D · Authentication
+</div>
+<h2>Local single-operator trust boundary with no user login; optional local model endpoint
+</h2>
+</div>
+</div>
+<p>Atlas Workbench runs locally on the operator&#x27;s workstation via the atlas CLI and local dashboard. No user authentication or multi-tenant identity provider is built into the local server.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Used by</th><th scope="col">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Method">None (local loopback)</td><td data-label="Used by">atlas serve dashboard</td><td data-label="How it works">Operator interacts with the local web UI directly on their machine.</td>
+</tr>
+<tr><td data-label="Method">Environment config</td><td data-label="Used by">Optional local model</td><td data-label="How it works">Optional model endpoint configured via environment/config; offline mode needs none.</td>
+</tr>
+<tr><td data-label="Method">GitHub Actions OIDC</td><td data-label="Used by">deck-pages.yml</td><td data-label="How it works">Uses GitHub id-token: write to deploy docs/deck to GitHub Pages.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>What is enforced.</strong> CI enforces public_release_gate.py and offline verification before release.</li><li><strong>What is missing.</strong> No web login or RBAC if the dashboard is exposed beyond loopback.</li>
+</ul>
+</section>
+<section class="view" id="sec-E">
+<figure id="atlas-workbench-fig-dfd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">E</span>
+<div>
+<div class="fig-eyebrow">E · Data flow (DFD level 0)
+</div>
+<h2>Context diagram: risk analyst, input files, optional local model, and exported reports
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 416" role="img" aria-labelledby="atlas-workbench-fig-dfd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="atlas-workbench-fig-dfd-t">Atlas Workbench level 0 data flow diagram</title>
+
+<desc>System boundary showing input documents, analyst, optional model, and exported report artifacts.</desc>
+
+<defs>
+<marker id="atlas-workbench-fig-dfd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="atlas-workbench-fig-dfd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M160,248 L160,256 Q160,264 168,264 L416,264" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="inputs->sys"/>
+<path d="M160,312 L160,304 Q160,296 168,296 L416,296" fill="none" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3" marker-start="url(#atlas-workbench-fig-dfd-arrowstart-link)" marker-end="url(#atlas-workbench-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="llm->sys"/>
+<path d="M624,264 L872,264 Q880,264 880,256 L880,248" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#atlas-workbench-fig-dfd-arrowstart-muted)" marker-end="url(#atlas-workbench-fig-dfd-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="sys->analyst"/>
+<path d="M624,296 L872,296 Q880,296 880,304 L880,312" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#atlas-workbench-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="sys->exports"/>
+<rect x="40" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">INPUT FILES</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">Corpus &amp; docs</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">CSV, JSON, PDF</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">Demo or org imports</text>
+
+<rect x="40" y="312" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.20" stroke-dasharray="4 3"/>
+<text x="50" y="338" class="eyebrow" fill="#5c6578">OPTIONAL</text>
+
+<text x="50" y="349" class="name" fill="#2d3142">Local model</text>
+
+<text x="50" y="363" class="sub" fill="#4f5d75">Optional endpoint</text>
+
+<text x="50" y="374.5" class="sub" fill="#4f5d75">Off in offline mode</text>
+
+<rect x="416" y="168" width="208" height="224" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="266" class="eyebrow" fill="#5c6578">PROCESS 0</text>
+
+<text x="426" y="277" class="name" fill="#2d3142">Atlas Workbench</text>
+
+<text x="426" y="291" class="sub" fill="#4f5d75">atlas CLI + dashboard</text>
+
+<text x="426" y="302.5" class="sub" fill="#4f5d75">LangGraph + SHACL</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">OPERATOR</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">Risk analyst</text>
+
+<text x="802" y="219" class="sub" fill="#4f5d75">Reviews queue &amp;</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">runs scenarios</text>
+
+<rect x="792" y="312" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="802" y="338" class="eyebrow" fill="#5c6578">ARTIFACTS</text>
+
+<text x="802" y="349" class="name" fill="#2d3142">Reports &amp; briefs</text>
+
+<text x="802" y="363" class="sub" fill="#4f5d75">PDF, DOCX, XLSX</text>
+
+<text x="802" y="374.5" class="sub" fill="#4f5d75">PPTX &amp; research CSV</text>
+
+<rect x="268" y="248" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="289.32" y="258" class="label" fill="#2e5aa8" text-anchor="middle">IMPORT</text>
+
+<rect x="260" y="280" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="289.48" y="290" class="label" fill="#2e5aa8" text-anchor="middle">INFERENCE</text>
+
+<rect x="724" y="248" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="753.48" y="258" class="label" fill="#4f5d75" text-anchor="middle">DASHBOARD</text>
+
+<rect x="732" y="280" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="753.32" y="290" class="label" fill="#2e5aa8" text-anchor="middle">EXPORT</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.02);border:1px dashed rgba(45,49,66,0.20)"></span>Optional or not live</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="3 2"/></svg>
+Not live yet</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span>
+</div>
+<figcaption>
+<p>All runtime stores remain inside Process 0; offline mode removes the optional local model edge.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-F">
+<figure id="atlas-workbench-fig-erd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">F</span>
+<div>
+<div class="fig-eyebrow">F · Records (ERD level 0)
+</div>
+<h2>Core records connecting corpus items, taxonomy categories, scenarios, signposts, and briefs
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="atlas-workbench-fig-erd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="atlas-workbench-fig-erd-t">Atlas Workbench level 0 entity-relationship diagram</title>
+
+<desc>Crow&#x27;s-foot ERD of CorpusItem, RiskTaxonomy, Scenario, Signpost, and AssessmentBrief.</desc>
+
+<defs>
+<marker id="atlas-workbench-fig-erd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="atlas-workbench-fig-erd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-end-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-end-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="5" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-end-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,6 L16,0 M4,6 L16,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-end-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M2,6 L10,0 M2,6 L10,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-end-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="4" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,6 L4,0 M12,6 L4,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-start-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-start-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="11" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-start-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,6 L0,0 M12,6 L0,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-start-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,6 L6,0 M14,6 L6,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="atlas-workbench-fig-erd-erd-start-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="12" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M4,6 L12,0 M4,6 L12,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+</defs>
+
+<path d="M248,64 L416,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#atlas-workbench-fig-erd-erd-start-one_many)" marker-end="url(#atlas-workbench-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="item->scenario"/>
+<path d="M624,64 L792,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#atlas-workbench-fig-erd-erd-start-zero_many)" marker-end="url(#atlas-workbench-fig-erd-erd-end-one)" stroke-linejoin="round" stroke-linecap="round" data-edge="scenario->tax"/>
+<path d="M520,104 L520,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#atlas-workbench-fig-erd-erd-start-one)" marker-end="url(#atlas-workbench-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="scenario->signpost"/>
+<path d="M624,80 L696,80 Q704,80 704,88 L704,184 Q704,192 712,192 L792,192" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#atlas-workbench-fig-erd-erd-start-one_many)" marker-end="url(#atlas-workbench-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="scenario->brief"/>
+<rect x="40" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">ENTITY</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">CorpusItem</text>
+
+<text x="50" y="75" class="key" fill="#2d3142">id, source, status</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">Evidence record</text>
+
+<rect x="416" y="24" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="50" class="eyebrow" fill="#5c6578">ENTITY</text>
+
+<text x="426" y="61" class="name" fill="#2d3142">Scenario</text>
+
+<text x="426" y="75" class="key" fill="#2d3142">id, register_id, score</text>
+
+<text x="426" y="86.5" class="sub" fill="#4f5d75">Operational-risk model</text>
+
+<rect x="792" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="50" class="eyebrow" fill="#5c6578">ENTITY</text>
+
+<text x="802" y="61" class="name" fill="#2d3142">RiskTaxonomy</text>
+
+<text x="802" y="75" class="key" fill="#2d3142">code, domain, tier</text>
+
+<text x="802" y="86.5" class="sub" fill="#4f5d75">Banking taxonomy 1.0</text>
+
+<rect x="416" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="426" y="194" class="eyebrow" fill="#5c6578">ENTITY</text>
+
+<text x="426" y="205" class="name" fill="#2d3142">Signpost</text>
+
+<text x="426" y="219" class="key" fill="#2d3142">id, indicator, state</text>
+
+<text x="426" y="230.5" class="sub" fill="#4f5d75">Radar watch signal</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">ENTITY</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">AssessmentBrief</text>
+
+<text x="802" y="219" class="key" fill="#2d3142">id, format, created_at</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">Exported report</text>
+
+<rect x="308" y="48" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="332.04" y="58" class="label" fill="#4f5d75" text-anchor="middle">GROUNDS</text>
+
+<rect x="668" y="48" width="80.72" height="14" fill="#f5f5f5"/>
+<text x="708.36" y="58" class="label" fill="#4f5d75" text-anchor="middle">CLASSIFIED BY</text>
+
+<rect x="524" y="128" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="545.32" y="138" class="label" fill="#4f5d75" text-anchor="middle">TRACKS</text>
+
+<rect x="708" y="128" width="80.72" height="14" fill="#f5f5f5"/>
+<text x="748.36" y="138" class="label" fill="#4f5d75" text-anchor="middle">SUMMARIZED IN</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<line x1="0" y1="6" x2="12" y2="6" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M16,6 L28,1 M16,6 L28,11" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Crow's foot: one / many</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<circle cx="6" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Circle: optional</span>
+</div>
+<figcaption>
+<p>Conceptual level-0 ERD derived from docs/reference/erd.md, TAXONOMY.md, and RADAR_AND_BRIEFS.md.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view appendix" id="sec-G">
+<div class="view-head"><span class="view-letter" aria-hidden="true">G</span>
+<div>
+<div class="fig-eyebrow">G · Framework
+</div>
+<h2>LangGraph workflow orchestration paired with Pydantic and SHACL ontology guardrails
+</h2>
+</div>
+</div>
+<p>Atlas Workbench combines LangGraph (==1.2.16) for scenario workflows with Pydantic (==2.14.1) boundary validation and an RDF/OWL/SHACL semantic ledger (rdflib ==7.6.0, pyshacl ==0.40.1, owlrl ==7.6.2). Version currency was not checked online during this snapshot.
+</p>
+<h3>Quality gates in CI
+</h3>
+<ul><li><strong>Compile, lint, and unit tests.</strong> quality.yml runs compileall, ruff, and pytest on Python 3.12 and 3.13.</li><li><strong>Offline and release verification.</strong> Runs verify_all.py, scout_sources.py validate, and public_release_gate.py --history.</li><li><strong>Package build check.</strong> Builds sdist/wheel and verifies py.typed is present inside the wheel.</li>
+</ul>
+</section>
+<footer>
+<p><strong>Sources.</strong> sw30labs/atlas-workbench commit 5b46f0f (2026-12-27): pyproject.toml, README.md, .github/workflows/, docs/reference/.
+</p>
+<p><a href="https://github.com/sw30labs/atlas-workbench">Repository on GitHub</a> · <a href="https://sw30labs.github.io/atlas-workbench/">Published deck</a> · <a href="https://langchain-ai.github.io/langgraph/">LangGraph documentation</a>
+</p>
+<p>2026-12-27
+</p>
+</footer>
+</main>
+</body>
+</html>

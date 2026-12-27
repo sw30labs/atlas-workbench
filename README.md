@@ -254,3 +254,7 @@ Start at [docs/README.md](docs/README.md). That map splits use, decisions, and r
 
 Code is [Apache 2.0](LICENSE). Data and documentation have separate terms in
 [DATA_LICENSE.md](DATA_LICENSE.md).
+
+## Repository profile
+
+- [View the repository profile](https://sw30labs.github.io/atlas-workbench/profile/)
